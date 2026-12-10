@@ -17,12 +17,15 @@ Each skill checks its environment first and stops if it's in the wrong world.
 
 ## Install
 
+Clone the repo and copy the skill you need into your agent's skills folder:
+
 ```bash
-npx skills add tontide1/herdr-orch                            # both
-npx skills add tontide1/herdr-orch --skill herdr-orch         # just one
+git clone https://github.com/tontide1/herdr-orch.git
+cp -r herdr-orch/skills/herdr-orch ~/.agents/skills/        # or ~/.pi/agent/skills/, ~/.claude/skills/, …
+cp -r herdr-orch/skills/herdr-app-orch ~/.agents/skills/
 ```
 
-Or copy a `skills/<name>/` directory into your agent's skills folder by hand.
+> TODO: publish to npm later.
 
 ## Prerequisites
 
