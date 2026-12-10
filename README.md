@@ -27,7 +27,9 @@ Or copy a `skills/<name>/` directory into your agent's skills folder by hand.
 ## Prerequisites
 
 - `herdr-orch`: [Herdr TUI](https://github.com/herdrdev/herdr) — `curl -fsSL https://herdr.dev/install.sh | sh`
-- `herdr-app-orch`: [herdr-core](https://github.com/herdrdev/herdr-core) — `curl -fsSL https://releases.herdr.dev/core/install.sh | sh`
+- `herdr-app-orch`: [herdr-app](https://github.com/herdrdev/herdr-app) + [herdr-core](https://github.com/herdrdev/herdr-core) (`hc`)
+  - app: `curl -fsSL https://releases.herdr.dev/app/install.sh | sh` (also installs core if missing)
+  - core only: `curl -fsSL https://releases.herdr.dev/core/install.sh | sh`
 
 ## License
 
