@@ -1,6 +1,13 @@
-# VHS recording of a main agent (pi) orchestrating peers with the herdr-orch skill.
+# VHS recording: opencode as the main agent, orchestrating peers with herdr-orch.
+#
+# The main agent (opencode) gets one short English request. It reads the skill,
+# spawns pi (fix) and opencode (audit) in their own tabs, assigns both tasks and
+# waits. While they work, demo/tour.sh moves the recorded view through each peer's
+# pane and back to the main agent for their reports. The main agent then spawns a
+# pi reviewer, and finally reclaims every tab it created.
+#
 # Usage: vhs demo/demo.tape      (from the repo root)
-# Output: demo/demo-raw.mp4 — post-processed into assets/demo.gif + assets/demo.mp4
+# Output: demo/demo-raw.mp4 — post-processed by demo/render.sh
 Output demo/demo-raw.mp4
 Set Shell bash
 Set FontSize 15
@@ -27,20 +34,26 @@ Sleep 3s
 Type "herdr --session herdr-orch-demo workspace create --cwd /tmp/herdr-orch-demo --label herdr-orch-demo --no-focus >/dev/null"
 Enter
 Sleep 2s
-Type "herdr --session herdr-orch-demo agent start main --kind pi --pane w1:p1 -- --thinking medium >/dev/null"
+# opencode is the main agent here; it is the one that will use the skill.
+Type "herdr --session herdr-orch-demo agent start main --kind opencode --pane w1:p1 -- --auto >/dev/null"
 Enter
 Sleep 6s
+# The pane tour waits for each peer to start working, then shows it and returns.
+Type "setsid bash demo/tour.sh herdr-orch-demo >/tmp/tour.log 2>&1 &"
+Enter
+Sleep 1s
 Type "clear"
 Enter
 Sleep 1s
 Show
 
-# The recorded view: pi (the main agent) in its pane, about to get the job.
+# The recorded view: the main agent's pane, ready for one short request.
 Type "herdr --session herdr-orch-demo"
 Enter
 Sleep 9s
-# One-line request: pi assigns the work, collects the reports, reviews, reclaims.
-Type "Use the herdr-orch skill end to end, no questions. In /tmp/herdr-orch-demo: spawn dev (kind pi) and reviewer (kind opencode, args -- --auto) in their own tabs named task-demo-dev and task-demo-reviewer; assign dev to round total() in price.py to 2 decimals and report to ~/.herdr-orch/herdr-orch-demo/task-demo/dev.md; assign reviewer a read-only audit of money bugs reporting to ~/.herdr-orch/herdr-orch-demo/task-demo/review.md; wait for both, read both reports and both panes, then summarize the verdicts for me and close only the tabs you created."
-Sleep 1s
+Type "Use the herdr-orch skill on /tmp/herdr-orch-demo: pi fixes price.py money rounding, opencode does a short read-only audit (max 3 findings). Both write reports under ~/.herdr-orch/herdr-orch-demo/. Spawn both peers first, then assign; never use --wait, poll herdr agent list instead. Do not stop until you have read both reports, spawned a pi reviewer to check them, read its verdict, and closed every tab you created. English."
+Sleep 800ms
 Enter
-Sleep 300s
+
+# demo/tour.sh is walking the peers' panes in this window.
+Sleep 600s

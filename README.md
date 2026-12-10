@@ -19,16 +19,20 @@ Each skill checks its environment first and stops if it's in the wrong world.
 
 ![herdr-orch demo](assets/demo.gif)
 
-The main agent (`pi`) does the whole orchestration itself with this skill, in one
-Herdr tab: it reads the skill, spawns `pi` as `dev` and `opencode` as `reviewer` in
-their own tabs, writes the task lease, assigns both tasks, waits, receives their
-reports as prompts in its own pane, reads both panes, summarises the verdicts, and
-reclaims exactly the two tabs it created. The peers are not scripted: they really
-edit, test and write their report files under `~/.herdr-orch/<project>/<task>/`.
+The main agent is `opencode`. It gets one short request and does the rest with this
+skill: reads the skill, spawns `pi` (fix) and `opencode` (audit) in their own tabs,
+assigns both tasks, polls for them, and receives their reports. While they work the
+recording walks the panes to watch each agent — `dev` editing, the auditor probing
+`price.py` — then returns to the main agent for the reports. It then spawns a `pi`
+reviewer to check both reports, reads the verdict, and reclaims every tab it created
+(`tab list` back to one, `agent list` back to `main`).
 
-GIF is 2x speed; full recording at 1.5x: [assets/demo.mp4](assets/demo.mp4).
-Regenerate with `vhs demo/demo.tape && demo/render.sh` — the recorded request lives in
-[`demo/demo.tape`](demo/demo.tape), state is reset by [`demo/seed.sh`](demo/seed.sh).
+GIF is 2.5x, full run at 1.5x: [assets/demo.mp4](assets/demo.mp4). Long idle waits
+are compressed by [`demo/compress.sh`](demo/compress.sh); no step is cut. Regenerate
+with `vhs demo/demo.tape && demo/compress.sh && demo/render.sh` — the recorded
+request lives in [`demo/demo.tape`](demo/demo.tape), state is reset by
+[`demo/seed.sh`](demo/seed.sh), and the pane tour is
+[`demo/tour.sh`](demo/tour.sh).
 
 ## Install
 
