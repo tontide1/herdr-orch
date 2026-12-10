@@ -19,11 +19,11 @@ OUT_MP4=assets/demo.mp4
 mkdir -p assets
 
 ffmpeg -loglevel error -y -i "$RAW" \
-  -vf "setpts=PTS/$MP4_SPEED,fps=30,scale=$WIDTH:-1:flags=lanczos" \
+  -vf "setpts=PTS/$MP4_SPEED,fps=30,scale=$WIDTH:-2:flags=lanczos" \
   -c:v libx264 -pix_fmt yuv420p -crf 26 -movflags +faststart "$OUT_MP4"
 
 ffmpeg -loglevel error -y -i "$RAW" \
-  -filter_complex "[0:v]setpts=PTS/$GIF_SPEED,fps=$GIF_FPS,scale=$WIDTH:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=64:stats_mode=diff[p];[b][p]paletteuse=dither=none" \
+  -filter_complex "[0:v]setpts=PTS/$GIF_SPEED,fps=$GIF_FPS,scale=$WIDTH:-2:flags=lanczos,split[a][b];[a]palettegen=max_colors=64:stats_mode=diff[p];[b][p]paletteuse=dither=none" \
   -loop 0 "$OUT_GIF"
 
 ls -lh "$OUT_GIF" "$OUT_MP4"
