@@ -15,6 +15,19 @@ Two skills, for the two unrelated Herders — pick the one you run:
 
 Each skill checks its environment first and stops if it's in the wrong world.
 
+## Demo
+
+![herdr-orch demo](assets/demo.gif)
+
+Two real peers in one tab — `pi` as `dev`, `opencode` as `reviewer`, driven from a
+single orchestrator pane: split the tab, spawn by role, read a peer before sending,
+run both tasks at once, collect the reports from `~/.herdr-orch/<project>/<task>/`,
+hand a finding back, re-review. Nothing is scripted on the agent side: the peers
+really edit, test and write their reports.
+
+GIF is 2x speed; full recording at 1.5x: [assets/demo.mp4](assets/demo.mp4).
+Regenerate with `vhs demo/demo.tape && demo/render.sh` (source: [`demo/run-demo.sh`](demo/run-demo.sh)).
+
 ## Install
 
 Clone the repo and copy the skill you need into your agent's skills folder:
